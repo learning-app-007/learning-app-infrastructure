@@ -1,7 +1,6 @@
 # Learning App — Infrastructure
 
-Shared infrastructure and deployment configurations for the
-Learning App microservice ecosystem.
+Shared infrastructure and deployment configurations.
 
 
 ## Current infrastructure

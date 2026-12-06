@@ -1,0 +1,4 @@
+watchNamespaces:
+  - dev
+
+watchAnyNamespace: false

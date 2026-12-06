@@ -1,0 +1,9 @@
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: user-events
+  labels:
+    strimzi.io/cluster: learning-app-kafka
+spec:
+  partitions: 2
+  replicas: 1
