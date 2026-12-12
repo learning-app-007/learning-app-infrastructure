@@ -5,7 +5,7 @@ on:
     branches: [main]
     paths:
       - 'kafka/kubernetes/**'
-      - '.github/workflows/kafka.yaml'
+      - '.github/workflows/ci-cd.yml'
   workflow_dispatch:
 
 permissions:

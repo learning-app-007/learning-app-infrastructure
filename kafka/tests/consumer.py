@@ -1,18 +1,21 @@
+import argparse
 import json
 from confluent_kafka import Consumer
 
-TOPIC = "user-events"
+parser = argparse.ArgumentParser()
+parser.add_argument("topic", nargs="?", choices=["user-events", "progress-events"], default="user-events")
+topic = parser.parse_args().topic
 
 consumer = Consumer({
     "bootstrap.servers": "localhost:9092",
-    "group.id": "python-example",
-    "auto.offset.reset": "latest"
+    "group.id": "python-example" if topic == "user-events" else "python-progress-example",
+    "auto.offset.reset": "latest" if topic == "user-events" else "earliest"
 })
 
 # Subscribe to the topic.
-consumer.subscribe([TOPIC])
+consumer.subscribe([topic])
 
-print(f"Listening for events on {TOPIC}...")
+print(f"Listening for events on {topic}...")
 
 try:
     while True:

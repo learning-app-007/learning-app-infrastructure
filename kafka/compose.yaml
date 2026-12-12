@@ -32,5 +32,12 @@ services:
     volumes:
       - kafka-data:/var/lib/kafka/data
 
+    healthcheck:
+      test: [CMD, /opt/kafka/bin/kafka-topics.sh, --bootstrap-server, localhost:9092, --list]
+      interval: 5s
+      timeout: 10s
+      retries: 12
+      start_period: 15s
+
 volumes:
   kafka-data:

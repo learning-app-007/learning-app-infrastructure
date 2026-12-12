@@ -7,3 +7,13 @@ metadata:
 spec:
   partitions: 2
   replicas: 1
+---
+apiVersion: kafka.strimzi.io/v1
+kind: KafkaTopic
+metadata:
+  name: progress-events
+  labels:
+    strimzi.io/cluster: learning-app-kafka
+spec:
+  partitions: 2
+  replicas: 1

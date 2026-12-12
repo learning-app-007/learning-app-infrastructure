@@ -10,6 +10,7 @@ Topics are explicitly defined in `create_topics.sh`.
 | Topic | Partitions | Replication factor | Purpose |
 |---|---|---|---|
 | user-events | 2 | 1 | User-related application events |
+| progress-events | 2 | 1 | Lesson completion events |
 
 ## Starting
 
