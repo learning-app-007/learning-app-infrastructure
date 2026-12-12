@@ -16,6 +16,30 @@ Topics are explicitly defined in `create_topics.sh`.
 Execute from the `kafka/` directory:
 
 ```bash
-docker compose up -d
+docker compose up -d --wait
 bash create_topics.sh
 ```
+
+### Then with KIND
+
+```bash
+helm upgrade --install strimzi-cluster-operator `
+  oci://quay.io/strimzi-helm/strimzi-kafka-operator `
+  --version 1.3.1 `
+  --namespace strimzi `
+  --create-namespace `
+  -f kafka/kubernetes/operator-values.yaml `
+  --wait
+
+kubectl apply -n dev -f kafka/kubernetes/kafka-node-pool.yaml
+
+kubectl apply -n dev -f kafka/kubernetes/kafka.yaml
+
+kubectl wait kafka/learning-app-kafka -n dev --for=condition=Ready --timeout=300s
+
+kubectl apply -n dev -f kafka/kubernetes/kafka-topic.yaml
+```
+
+## CI/CD
+
+Mostly just continuous deployment of Kafka to the Azure AKS staging environment with GitHub Actions.
