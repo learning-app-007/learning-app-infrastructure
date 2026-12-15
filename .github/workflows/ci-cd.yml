@@ -1,6 +1,11 @@
 name: Deploy Kafka
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'kafka/**'
+      - '.github/workflows/ci-cd.yml'
   push:
     branches: [main]
     paths:
@@ -10,12 +15,42 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
+  smoke-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: kafka
+
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Start Kafka and provision topics
+        run: |
+          docker compose up -d --wait --wait-timeout 90 kafka
+          bash create_topics.sh
+
+      - name: Verify Kafka message delivery
+        run: bash tests/smoke_test.sh
+
+      - name: Show broker logs on failure
+        if: failure()
+        run: docker compose logs --no-color kafka
+
+      - name: Clean up test broker
+        if: always()
+        run: docker compose down --volumes
+
   deploy:
+    needs: smoke-test
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment: staging
+    permissions:
+      contents: read
+      id-token: write
 
     steps:
       - uses: actions/checkout@v6

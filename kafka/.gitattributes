@@ -1,1 +1,2 @@
 create_topics.sh text eol=lf
+tests/smoke_test.sh text eol=lf

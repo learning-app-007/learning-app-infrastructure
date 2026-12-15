@@ -43,4 +43,6 @@ kubectl apply -n dev -f kafka/kubernetes/kafka-topic.yaml
 
 ## CI/CD
 
-Mostly just continuous deployment of Kafka to the Azure AKS staging environment with GitHub Actions.
+GitHub Actions runs the shell smoke test on Kafka pull requests and before deploying to AKS staging. The test checks both topic partition counts and sends and reads a `LessonCompleted` event on a fresh broker.
+
+To run it locally, start a fresh broker, create the topics with `create_topics.sh` and run `bash tests/smoke_test.sh` from `kafka/`.
