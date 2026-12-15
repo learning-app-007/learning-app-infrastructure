@@ -76,8 +76,9 @@ jobs:
             --namespace strimzi \
             --create-namespace \
             -f kafka/kubernetes/operator-values.yaml \
+            --set 'watchNamespaces[0]=staging' \
             --wait
-
+            
       - name: Deploy Kafka
         run: |
           kubectl apply -n staging -f kafka/kubernetes/kafka-node-pool.yaml
